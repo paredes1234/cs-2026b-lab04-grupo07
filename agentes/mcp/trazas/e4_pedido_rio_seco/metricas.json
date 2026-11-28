@@ -1,0 +1,36 @@
+{
+ "mensajes": 14,
+ "bytes": 11065,
+ "latencia_ms": {
+  "server/discover": [
+   1381.6
+  ],
+  "tools/list": [
+   1.9
+  ],
+  "tools/call reglas_mercado": [
+   3.4,
+   2.0
+  ],
+  "tools/call consultar_stock": [
+   2.8
+  ],
+  "tools/call validar_pedido": [
+   2.6
+  ],
+  "tools/call registrar_pedido_borrador": [
+   4.1
+  ]
+ },
+ "errores_de_negocio": [
+  "reglas_mercado"
+ ],
+ "errores_de_protocolo": 0,
+ "catalogo_tokens_por_herramienta": {
+  "reglas_mercado": 117,
+  "validar_pedido": 177,
+  "consultar_stock": 106,
+  "registrar_pedido_borrador": 246
+ },
+ "catalogo_tokens_total": 647
+}

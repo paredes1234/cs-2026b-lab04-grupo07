@@ -1,0 +1,12 @@
+{
+  "estado": "BORRADOR",
+  "mercado_id": "RIO_SECO",
+  "producto_id": "PROD-1",
+  "cantidad": 3,
+  "modalidad": "DELIVERY",
+  "hora": 10,
+  "monto": 24.0,
+  "costo_envio": 7.0,
+  "total": 31.0,
+  "pedido_id": "BORRADOR-002"
+}

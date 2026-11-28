@@ -144,19 +144,17 @@ def _crear_borrador(datos: dict) -> pathlib.Path:
 
 
 # ------------------------------- HERRAMIENTAS -------------------------------
-@mcp.tool(title="Reglas de un mercado", annotations=SOLO_LECTURA)
+# E6 (Lab 11): descripciones explícitas y breves. El SDK copiaba el docstring con su sangría y el catálogo
+# viaja en cada llamada al modelo; ver agentes/mcp/protocolo.md (antes y después, medido con cliente/traza_mcp.py).
+@mcp.tool(title="Reglas de un mercado", annotations=SOLO_LECTURA,
+          description='Reglas de un mercado: monto mínimo y costo de delivery (S/), si hace delivery y horario (0-23). mercado_id: SAN_CAMILO, ALTIPLANO o RIO_SECO.')
 def reglas_mercado(mercado_id: str) -> ReglasSalida:
-    """Devuelve las reglas comerciales de un mercado: monto mínimo (S/), si permite delivery, costo de
-    delivery (S/) y horario de atención (hora de apertura y de cierre, 0-23).
-    mercado_id: SAN_CAMILO, ALTIPLANO o RIO_SECO (no distingue mayúsculas)."""
     return _reglas_dict(_mercado(mercado_id))
 
 
-@mcp.tool(title="Validar un pedido contra las reglas del mercado", annotations=SOLO_LECTURA)
+@mcp.tool(title="Validar un pedido contra las reglas del mercado", annotations=SOLO_LECTURA,
+          description='Valida un pedido (monto mínimo, horario y delivery) sin guardar nada. mercado_id: SAN_CAMILO, ALTIPLANO o RIO_SECO. monto: S/ entre 0 y 10000. modalidad: RECOJO o DELIVERY. hora: 0-23. Si no cumple: valido=false y motivo.')
 def validar_pedido(mercado_id: str, monto: float, modalidad: str, hora: int) -> ValidacionPedido:
-    """Comprueba si un pedido cumple las reglas del mercado (monto mínimo, horario y delivery) sin guardar nada.
-    mercado_id: SAN_CAMILO, ALTIPLANO o RIO_SECO. monto: soles, mayor que 0 y hasta 10000 (ej. 25.50).
-    modalidad: RECOJO o DELIVERY. hora: entero 0-23. Si no cumple, devuelve valido=false y el motivo."""
     reglas, mod, importe, h = _mercado(mercado_id), _modalidad(modalidad), _monto(monto), _hora(hora)
     try:
         reglas.validar_pedido(importe, mod, h)
@@ -169,22 +167,18 @@ def validar_pedido(mercado_id: str, monto: float, modalidad: str, hora: int) -> 
             "motivo": "Cumple las reglas del mercado"}
 
 
-@mcp.tool(title="Consultar stock de un producto", annotations=SOLO_LECTURA)
+@mcp.tool(title="Consultar stock de un producto", annotations=SOLO_LECTURA,
+          description='Unidades en stock de un producto y si hay disponibilidad. Solo lee: no reserva ni descuenta. producto_id: PROD-1 o PROD-2.')
 def consultar_stock(producto_id: str) -> StockProducto:
-    """Devuelve las unidades en stock de un producto del inventario y si hay disponibilidad (stock > 0).
-    No reserva ni descuenta stock. producto_id: por ejemplo PROD-1 o PROD-2 (no distingue mayúsculas)."""
     clave = _producto(producto_id)
     stock = INVENTARIO.stock[clave]
     return {"producto_id": clave, "stock": stock, "disponible": stock > 0}
 
 
-@mcp.tool(title="Registrar pedido borrador", annotations=SOLO_CREA)
+@mcp.tool(title="Registrar pedido borrador", annotations=SOLO_CREA,
+          description='ESCRIBE: crea borradores/BORRADOR-NNN.json en estado BORRADOR. No cobra, no reserva stock, nunca edita ni borra. Valida reglas y stock antes. Valores como en validar_pedido; producto_id: PROD-1 o PROD-2; cantidad: 1-100; modalidad por defecto RECOJO.')
 def registrar_pedido_borrador(mercado_id: str, producto_id: str, cantidad: int, monto: float, hora: int,
                               modalidad: str = "RECOJO") -> BorradorCreado:
-    """Crea un archivo nuevo borradores/BORRADOR-NNN.json con un pedido en estado BORRADOR. No cobra, no reserva
-    stock y no modifica ni borra nada existente. Valida las reglas del mercado y el stock antes de crear.
-    mercado_id: SAN_CAMILO, ALTIPLANO o RIO_SECO. producto_id: PROD-1 o PROD-2. cantidad: entero 1-100.
-    monto: soles (>0, hasta 10000). hora: entero 0-23. modalidad: RECOJO (por defecto) o DELIVERY."""
     reglas, prod, importe = _mercado(mercado_id), _producto(producto_id), _monto(monto)
     mod, h = _modalidad(modalidad), _hora(hora)
     if not 1 <= cantidad <= CANTIDAD_MAXIMA:
