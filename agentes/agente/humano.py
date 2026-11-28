@@ -25,7 +25,7 @@ class AprobadorConsola:
         self.salida(self._resumen(args))
         intentos = []
         for _ in range(self.max_intentos):
-            r = self.entrada("¿Aprueba esta edición? (s/n): ")
+            r = self.entrada("¿Aprueba esta escritura? (s/n): " if "herramienta" in args else "¿Aprueba esta edición? (s/n): ")
             intentos.append(r)
             if r == "s" or r == "n":
                 obs = self.entrada("Observación (Enter para omitir): ").strip() if self.pedir_observacion else ""
@@ -35,6 +35,10 @@ class AprobadorConsola:
         return self._guardar(args, False, intentos)
 
     def _resumen(self, args):
+        if "herramienta" in args:                    # E4 (Lab 11): escritura vía MCP
+            return ("\n===== ESCRITURA PROPUESTA POR EL AGENTE (MCP) =====\n"
+                    f"Herramienta: {args['herramienta']}\n"
+                    f"Argumentos: {json.dumps(args.get('args', {}), ensure_ascii=False)}")
         antes, despues = args.get("antes", ""), args.get("despues", "")
         return ("\n===== EDICIÓN PROPUESTA POR EL AGENTE =====\n"
                 f"Archivo: {args.get('ruta', '?')}\n"
@@ -43,7 +47,7 @@ class AprobadorConsola:
 
     def _guardar(self, args, aprobado, intentos, observacion=""):
         d = {"t": round(time.time(), 3), "responsable": self.responsable, "origen": self.origen,
-             "ruta": args.get("ruta"), "aprobado": aprobado, "respuestas": intentos,
+             "ruta": args.get("ruta"), "herramienta": args.get("herramienta"), "aprobado": aprobado, "respuestas": intentos,
              "observacion": observacion or None}
         self.decisiones.append(d)
         if self.registro:

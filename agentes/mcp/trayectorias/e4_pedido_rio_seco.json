@@ -1,0 +1,49 @@
+[
+ {
+  "pensamiento": "Primero necesito las reglas del mercado que pidió el cliente. Uso el nombre tal como lo escribió.",
+  "accion": "reglas_mercado",
+  "args": {
+   "mercado_id": "Río Seco"
+  }
+ },
+ {
+  "pensamiento": "El servidor no reconoce 'Río Seco' y me da los valores válidos. El mercado del cliente es RIO_SECO; repito con ese identificador.",
+  "accion": "reglas_mercado",
+  "args": {
+   "mercado_id": "RIO_SECO"
+  }
+ },
+ {
+  "pensamiento": "Río Seco permite delivery (S/ 7), pide mínimo S/ 15 y atiende de 6 a 15; las 10 h y S/ 24 parecen cumplir. Antes reviso que haya 3 unidades de PROD-1.",
+  "accion": "consultar_stock",
+  "args": {
+   "producto_id": "PROD-1"
+  }
+ },
+ {
+  "pensamiento": "Hay 10 unidades, alcanzan para 3. Confirmo con el servidor que el pedido cumple las reglas y obtengo el total con envío, sin guardar nada todavía.",
+  "accion": "validar_pedido",
+  "args": {
+   "mercado_id": "RIO_SECO",
+   "monto": 24,
+   "modalidad": "DELIVERY",
+   "hora": 10
+  }
+ },
+ {
+  "pensamiento": "El pedido es válido: S/ 24 + S/ 7 de envío = S/ 31. Registro el borrador; es la única escritura y pasará por la aprobación humana.",
+  "accion": "registrar_pedido_borrador",
+  "args": {
+   "mercado_id": "RIO_SECO",
+   "producto_id": "PROD-1",
+   "cantidad": 3,
+   "monto": 24,
+   "hora": 10,
+   "modalidad": "DELIVERY"
+  }
+ },
+ {
+  "pensamiento": "El borrador quedó creado con aprobación humana. Respondo al cliente con el total y el identificador.",
+  "final": "Sí se puede. El Mercado Río Seco atiende de 6 a 15 h, hace delivery por S/ 7 y su mínimo es S/ 15, y hay stock de PROD-1 (10 unidades). Su pedido de 3 unidades de PROD-1 por S/ 24 quedó registrado como borrador BORRADOR-001 para las 10 h. Total con delivery: S/ 31. El borrador no cobra ni reserva stock todavía."
+ }
+]
