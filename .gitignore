@@ -5,3 +5,4 @@ __pycache__/
 agentes/trabajo/
 # Lab 10: copias desechables del sandbox (las crea agentes/orquestador.py)
 agentes/ejecuciones/
+"agentes/mcp/borradores/" 
