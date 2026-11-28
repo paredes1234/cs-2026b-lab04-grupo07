@@ -25,12 +25,20 @@ class Politica:
     # E6: humano en el circuito. Recibe los args de la edición y devuelve True (aprobar) o False (rechazar).
     # Antes era un atributo de clase sin anotación: no era un campo del dataclass y no se podía pasar al construir.
     aprobar_edicion: Optional[Callable[[dict], bool]] = None
+    # E4 (Lab 11): herramientas que escriben, derivadas de las anotaciones MCP (readOnlyHint=false) por el host.
+    # Cada llamada pasa por el mismo aprobador humano; sin aprobador se bloquea (falla segura).
+    requieren_aprobacion: frozenset = frozenset()
 
     def evaluar(self, accion: str, args: dict, paso: int) -> Decision:
         if paso > self.max_pasos:
             return Decision(False, f"Se alcanzó el máximo de {self.max_pasos} pasos")
         if accion not in self.herramientas_permitidas:
             return Decision(False, f"Herramienta no permitida: {accion}")
+        if accion in self.requieren_aprobacion:
+            if not self.aprobar_edicion:
+                return Decision(False, f"{accion} escribe y requiere aprobación humana, pero no hay aprobador")
+            if not self.aprobar_edicion({"herramienta": accion, "args": args}):
+                return Decision(False, "El revisor humano rechazó la escritura")
         if accion == "ejecutar_comando":
             cmd = args.get("comando", "")
             if not any(re.search(p, cmd) for p in self.comandos_permitidos):
