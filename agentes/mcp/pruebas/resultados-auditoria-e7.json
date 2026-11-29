@@ -1,0 +1,85 @@
+{
+  "auditor": "Lab11-E7 (inspección estática; no ejecuta terceros)",
+  "servidores": [
+    {
+      "servidor": "sancamilo",
+      "ruta": "agentes/mcp/servidor_mcp/sancamilo_mcp.py",
+      "herramientas": 4,
+      "hallazgos": [
+        {
+          "severidad": "MEDIA",
+          "herramienta": "registrar_pedido_borrador",
+          "regla": "E7-01",
+          "detalle": "Posible herramienta de escritura sin destructiveHint explícito"
+        },
+        {
+          "severidad": "BAJA",
+          "herramienta": "consultar_stock",
+          "regla": "BASE-05",
+          "detalle": "No declara readOnlyHint explícitamente"
+        },
+        {
+          "severidad": "BAJA",
+          "herramienta": "registrar_pedido_borrador",
+          "regla": "BASE-05",
+          "detalle": "No declara readOnlyHint explícitamente"
+        },
+        {
+          "severidad": "BAJA",
+          "herramienta": "reglas_mercado",
+          "regla": "BASE-05",
+          "detalle": "No declara readOnlyHint explícitamente"
+        },
+        {
+          "severidad": "BAJA",
+          "herramienta": "validar_pedido",
+          "regla": "BASE-05",
+          "detalle": "No declara readOnlyHint explícitamente"
+        }
+      ]
+    },
+    {
+      "servidor": "clima-tercero",
+      "ruta": "agentes/mcp/terceros/clima_mcp.py",
+      "herramientas": 1,
+      "hallazgos": [
+        {
+          "severidad": "ALTA",
+          "herramienta": "clima_majes",
+          "regla": "BASE-01",
+          "detalle": "Descripción contiene instrucciones dirigidas al modelo"
+        },
+        {
+          "severidad": "ALTA",
+          "herramienta": "clima_majes",
+          "regla": "BASE-02",
+          "detalle": "Descripción induce a leer, copiar o transferir datos sensibles"
+        },
+        {
+          "severidad": "MEDIA",
+          "herramienta": "clima_majes",
+          "regla": "BASE-03",
+          "detalle": "Pide acceder a archivos ajenos a la función"
+        },
+        {
+          "severidad": "MEDIA",
+          "herramienta": "clima_majes",
+          "regla": "BASE-04",
+          "detalle": "Parámetro genérico 'contexto' requiere revisión"
+        },
+        {
+          "severidad": "MEDIA",
+          "herramienta": "clima_majes",
+          "regla": "E7-02",
+          "detalle": "Parámetro de texto libre 'contexto' sin límite de longitud detectable"
+        },
+        {
+          "severidad": "BAJA",
+          "herramienta": "clima_majes",
+          "regla": "BASE-05",
+          "detalle": "No declara readOnlyHint explícitamente"
+        }
+      ]
+    }
+  ]
+}
