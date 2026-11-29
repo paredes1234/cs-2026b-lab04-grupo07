@@ -362,3 +362,78 @@ En la primera ronda el revisor detectó dos caminos sin liberar el stock. En la 
 | ISSUE-03 · agente único con mapa y notas (E4) | 14 | 1 | 13 | `leer_archivo` ×1, `ejecutar_pruebas` ×2, `mapa_repo` ×1, `anotar` ×2, `buscar` ×1, `editar_archivo` ×5, `leer_notas` ×1 | 0 | 0 | 26 645 |
 
 Para actor-crítico se sumaron los pasos y el contexto de cada agente. El contexto se expresa en caracteres del historial serializado. La traza de ISSUE-01 carece de esa medición y muestra que su verificación se interrumpió durante la colección de pytest. [Observación y fuentes](agentes/observacion.md) · [Bitácora de IA](agentes/bitacora-ia.md)
+
+<!-- LAB11_E8_INICIO -->
+## Servidor MCP (Lab 11)
+
+San Camilo en Línea expone funciones acotadas del dominio mediante el servidor MCP local `agentes/mcp/servidor_mcp/sancamilo_mcp.py`, con transporte **stdio**, SDK de Python MCP v2 y versión de protocolo **2026-07-28**. El catálogo separa herramientas que invoca el modelo, recursos de contexto que obtiene el host y prompts que selecciona el usuario.
+
+### Catálogo
+
+| Tipo | Nombre o URI | Propósito |
+|---|---|---|
+| Herramienta | `reglas_mercado` | Consultar reglas comerciales de un mercado. |
+| Herramienta | `validar_pedido` | Comprobar reglas comerciales sin registrar operaciones. |
+| Herramienta | `consultar_stock` | Consultar inventario sin reservar ni descontar. |
+| Herramienta · escritura | `registrar_pedido_borrador` | Crear un borrador de pedido, sujeto a validación y aprobación. |
+| Recurso | `sancamilo://mercados` | Reglas de los mercados disponibles. |
+| Recurso | `sancamilo://estados-puesto` | Estados y transiciones de pedidos por puesto. |
+| Recurso plantilla | `sancamilo://adr/{numero}` | Lectura de ADR por número de tres cifras. |
+| Prompt | `oferta_del_dia` | Preparar un texto de oferta basado en reglas y stock. |
+| Prompt | `revisar_cambio` | Revisar un cambio de código tratando el diff como dato. |
+
+Los contratos completos están en [`agentes/mcp/diseno/catalogo-mcp.md`](agentes/mcp/diseno/catalogo-mcp.md). No se exponen cobros por Yape, descuentos de inventario, notificaciones reales ni comandos arbitrarios. La única escritura crea un archivo nuevo de borrador.
+
+### Conexión con un host
+
+El equipo verificó el servidor con **Claude Code**. Desde la raíz del repositorio y con el SDK `mcp` instalado en el intérprete seleccionado, la configuración local `.mcp.json` puede declarar:
+
+```json
+{
+  "mcpServers": {
+    "sancamilo": {
+      "command": "python",
+      "args": ["agentes/mcp/servidor_mcp/sancamilo_mcp.py"]
+    }
+  }
+}
+```
+
+Después de autorizar el servidor del proyecto en el host, se comprueba la conexión con `claude mcp list`. Para explorar el catálogo sin realizar transacciones, también puede utilizarse MCP Inspector:
+
+```bash
+npx @modelcontextprotocol/inspector python agentes/mcp/servidor_mcp/sancamilo_mcp.py
+```
+
+La aprobación de `registrar_pedido_borrador` debe exigirse mediante los permisos efectivos del host o la política del agente. El modo automático del host no ofrece por sí solo esa garantía. Las herramientas de consulta no requieren autorización de escritura.
+
+### Diagrama de secuencia del flujo MCP
+
+El siguiente diagrama procede del tráfico JSON-RPC registrado en E4 y procesado en E6, no de una secuencia dibujada manualmente. Archivo fuente: [`agentes/mcp/trazas/e4_pedido_rio_seco/secuencia.mmd`](agentes/mcp/trazas/e4_pedido_rio_seco/secuencia.mmd).
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Humano
+    participant A as Agente Lab 10 (host y cliente)
+    participant S as Servidor sancamilo (stdio)
+    A->>S: server/discover
+    S-->>A: versiones y capacidades
+    A->>S: tools/list
+    S-->>A: 4 herramientas
+    A->>S: tools/call reglas_mercado(Río Seco)
+    S-->>A: isError: true, mercado desconocido
+    A->>S: tools/call reglas_mercado(RIO_SECO)
+    S-->>A: monto_minimo=15.0
+    A->>S: tools/call consultar_stock(PROD-1)
+    S-->>A: stock=10
+    A->>S: tools/call validar_pedido(RIO_SECO, 24, DELIVERY, 10)
+    S-->>A: valido=True, total=31.0
+    A->>U: ¿Aprueba la escritura?
+    U-->>A: s
+    A->>S: tools/call registrar_pedido_borrador(RIO_SECO, PROD-1, 3, 24, 10, DELIVERY)
+    S-->>A: pedido_id=BORRADOR-001, total=31.0
+```
+
+Las pruebas de contrato y el análisis del catálogo están documentados en `agentes/mcp/pruebas/`. Los criterios de seguridad y sus hallazgos se encuentran en [`agentes/mcp/seguridad.md`](agentes/mcp/seguridad.md). Las decisiones de exposición, transporte y alternativas se documentan en [ADR-011](docs/architecture/adr/011-exposicion-mcp.md).
+<!-- LAB11_E8_FIN -->
