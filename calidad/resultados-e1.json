@@ -11,7 +11,7 @@
     },
     "Pruebas": {
       "ok": true,
-      "detalle": "9 passed in 0.11s",
+      "detalle": "9 passed in 0.12s",
       "valor": null
     },
     "Cobertura": {
@@ -20,19 +20,19 @@
       "valor": 94.64
     },
     "Ruff (estilo y errores)": {
-      "ok": false,
-      "detalle": "Ruff no instalado",
-      "valor": null
+      "ok": true,
+      "detalle": "0 hallazgo(s)",
+      "valor": 0
     },
     "Bandit (seguridad)": {
-      "ok": false,
-      "detalle": "Bandit no instalado",
-      "valor": null
+      "ok": true,
+      "detalle": "sin hallazgos",
+      "valor": 0
     },
     "Radon (complejidad)": {
-      "ok": false,
-      "detalle": "Radon no instalado",
-      "valor": null
+      "ok": true,
+      "detalle": "máximo A (CC=3)",
+      "valor": 3
     },
     "Secretos en el código": {
       "ok": true,
@@ -40,6 +40,6 @@
       "valor": 0
     }
   },
-  "aprobadas": 4,
+  "aprobadas": 7,
   "total": 7
 }

@@ -88,7 +88,7 @@ def dependencias(archivos: list[pathlib.Path]) -> dict:
 
 
 def herramienta(nombre: str) -> str | None:
-    local = pathlib.Path(sys.executable).resolve().parent / nombre
+    local = pathlib.Path(sys.executable).parent / nombre
     if local.is_file():
         return str(local)
     return shutil.which(nombre)
