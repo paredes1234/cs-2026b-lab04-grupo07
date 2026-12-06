@@ -10,14 +10,14 @@
       "valor": 6
     },
     "Pruebas": {
-      "ok": false,
-      "detalle": "  inifile: /home/elprotex/Documentos/CS/cs_final/cs-2026b-lab04-grupo07/pyproject.toml |   rootdir: /home/elprotex/Documentos/CS/cs_final/cs-2026b-lab04-grupo07",
+      "ok": true,
+      "detalle": "9 passed in 0.11s",
       "valor": null
     },
     "Cobertura": {
-      "ok": false,
-      "detalle": "No se generó la cobertura (instalar pytest-cov)",
-      "valor": null
+      "ok": true,
+      "detalle": "94.6 % (mínimo 85 %)",
+      "valor": 94.64
     },
     "Ruff (estilo y errores)": {
       "ok": false,
@@ -40,6 +40,6 @@
       "valor": 0
     }
   },
-  "aprobadas": 2,
+  "aprobadas": 4,
   "total": 7
 }
