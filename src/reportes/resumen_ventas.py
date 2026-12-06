@@ -1,8 +1,4 @@
-"""HU-12: resumen por puesto. Versión intermedia de TDD (T2).
-
-Esta versión permite comprobar selección y agrupación; la ordenación y la
-protección de nombres CSV se completan en T3.
-"""
+"""HU-12: exportación CSV de ventas pagadas por puesto (solo lectura)."""
 
 from __future__ import annotations
 
@@ -16,9 +12,18 @@ from src.pedidos.dominio import EstadoPedido, EstadoPedidoPuesto, Pedido
 
 
 CABECERA = ("producto_id", "producto", "cantidad", "total_soles")
+PREFIJOS_FORMULA = ("=", "+", "-", "@")
+
+
+def _nombre_seguro(nombre: str) -> str:
+    """Evita que Excel interprete nombres potencialmente maliciosos como fórmulas."""
+    if nombre.lstrip(" \t").startswith(PREFIJOS_FORMULA):
+        return "'" + nombre
+    return nombre
 
 
 def _agrupar_ventas(pedidos: Iterable[Pedido], puesto_id: UUID) -> dict[UUID, tuple[str, int, Decimal]]:
+    """Reúne líneas del puesto sin duplicar reglas de subtotal del dominio."""
     if not isinstance(puesto_id, UUID):
         raise ValueError("Identificador del puesto inválido: se requiere UUID")
     acumulados: dict[UUID, tuple[str, int, Decimal]] = {}
@@ -40,15 +45,18 @@ def _agrupar_ventas(pedidos: Iterable[Pedido], puesto_id: UUID) -> dict[UUID, tu
 
 
 def exportar_resumen_ventas_puesto(pedidos: Iterable[Pedido], puesto_id: UUID) -> str:
-    """Versión básica: permite verificar negocio antes de ordenar y sanear nombres."""
+    """Devuelve CSV UTF-8 con BOM; quien lo invoca decide si lo guarda."""
     acumulados = _agrupar_ventas(pedidos, puesto_id)
+    ordenados = sorted(
+        acumulados.items(),
+        key=lambda fila: (-fila[1][2], fila[1][0].casefold(), str(fila[0])),
+    )
     salida = io.StringIO()
     escritor = csv.writer(salida, delimiter=";", lineterminator="\n")
     escritor.writerow(CABECERA)
-    for producto_id, (nombre, cantidad, total) in acumulados.items():
-        escritor.writerow([str(producto_id), nombre, cantidad, f"{total:.2f}"])
-    escritor.writerow([
-        "TOTAL", "", sum(fila[1] for fila in acumulados.values()),
-        f"{sum((fila[2] for fila in acumulados.values()), Decimal('0')):.2f}",
-    ])
+    for producto_id, (nombre, cantidad, total) in ordenados:
+        escritor.writerow([str(producto_id), _nombre_seguro(nombre), cantidad, f"{total:.2f}"])
+    cantidad_total = sum(cantidad for _nombre, cantidad, _total in acumulados.values())
+    importe_total = sum((total for _nombre, _cantidad, total in acumulados.values()), Decimal("0"))
+    escritor.writerow(["TOTAL", "", cantidad_total, f"{importe_total:.2f}"])
     return "\ufeff" + salida.getvalue()
