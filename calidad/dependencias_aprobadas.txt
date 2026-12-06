@@ -1,0 +1,15 @@
+# Importaciones de terceros usadas/aprobadas en San Camilo en Línea.
+# Los módulos de la biblioteca estándar y las importaciones internas `src`, `fitness`, etc.
+# se reconocen de forma automática; no necesitan enumerarse.
+pytest          # pruebas
+jinja2          # prompts y normalización del Lab 09
+jsonschema      # validación JSON del Lab 09
+mcp             # servidor y cliente MCP del Lab 11
+radon           # informes y métricas de complejidad
+# Herramientas o bibliotecas opcionales ya presentes en el código del equipo:
+yaml            # PyYAML: utilidades de prompts
+PIL             # Pillow: representación de imágenes
+matplotlib      # gráficos de métricas
+diagrams        # diagramas de despliegue
+anthropic       # proveedor opcional de modelos
+llama_cpp       # experimentos locales de modelos

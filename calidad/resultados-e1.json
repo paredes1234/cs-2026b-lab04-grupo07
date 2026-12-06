@@ -1,0 +1,45 @@
+{
+  "modulo": "src.mercados",
+  "pruebas": [
+    "tests/test_fitness.py"
+  ],
+  "compuertas": {
+    "Dependencias aprobadas": {
+      "ok": true,
+      "detalle": "6 importaciones reconocidas",
+      "valor": 6
+    },
+    "Pruebas": {
+      "ok": false,
+      "detalle": "  inifile: /home/elprotex/Documentos/CS/cs_final/cs-2026b-lab04-grupo07/pyproject.toml |   rootdir: /home/elprotex/Documentos/CS/cs_final/cs-2026b-lab04-grupo07",
+      "valor": null
+    },
+    "Cobertura": {
+      "ok": false,
+      "detalle": "No se generó la cobertura (instalar pytest-cov)",
+      "valor": null
+    },
+    "Ruff (estilo y errores)": {
+      "ok": false,
+      "detalle": "Ruff no instalado",
+      "valor": null
+    },
+    "Bandit (seguridad)": {
+      "ok": false,
+      "detalle": "Bandit no instalado",
+      "valor": null
+    },
+    "Radon (complejidad)": {
+      "ok": false,
+      "detalle": "Radon no instalado",
+      "valor": null
+    },
+    "Secretos en el código": {
+      "ok": true,
+      "detalle": "0 archivo(s) con posibles secretos (heurístico)",
+      "valor": 0
+    }
+  },
+  "aprobadas": 2,
+  "total": 7
+}
