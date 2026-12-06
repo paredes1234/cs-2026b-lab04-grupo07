@@ -227,14 +227,19 @@ def main() -> int:
     resultado = {"modulo": args.modulo, "pruebas": args.pruebas,
                  "compuertas": compuertas, "aprobadas": aprobadas, "total": 7}
     guardar(args.json, json.dumps(resultado, ensure_ascii=False, indent=2) + "\n")
-    encabezado = ["# E1 — Línea base de calidad (Lab 12)", "",
+    es_linea_base = args.modulo == "src.mercados"
+    titulo = "# E1 — Línea base de calidad (Lab 12)" if es_linea_base else "# E3 — Calidad de la HU-12 (Lab 12)"
+    encabezado = [titulo, "",
                    f"**Módulo:** `{args.modulo}`. **Pruebas:** `{', '.join(args.pruebas)}`.",
                    "", "| Compuerta | Estado | Observación |", "|---|---|---|"]
     for nombre, estado in compuertas.items():
         texto = estado["detalle"].replace("|", "/").replace("\n", " ")
         encabezado.append(f"| {nombre} | {'PASA' if estado['ok'] else 'FALLA'} | {texto} |")
-    encabezado += ["", f"**Resultado: {aprobadas}/7 compuertas aprobadas.**",
-                  "", "Las compuertas incumplidas forman la línea base previa a la historia del Lab 12."]
+    observacion = (
+        "Línea base de calidad del módulo de mercados anterior a la HU-12." if es_linea_base
+        else "Evaluación de calidad del nuevo módulo de reportes de HU-12."
+    )
+    encabezado += ["", f"**Resultado: {aprobadas}/7 compuertas aprobadas.**", "", observacion]
     guardar(args.informe, "\n".join(encabezado) + "\n")
     return 0 if aprobadas == len(compuertas) else 1
 

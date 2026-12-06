@@ -15,14 +15,22 @@ jobs:
           python-version: "3.12"
       - name: Instalar comprobadores
         run: python -m pip install pytest pytest-cov ruff bandit radon
-      - name: Ejecutar compuertas de calidad de San Camilo
+      - name: Ejecutar compuertas del módulo de mercados (E1)
         run: python calidad/verificar.py src.mercados --pruebas tests/test_fitness.py
-      - name: Guardar resultados de las compuertas
+      - name: Ejecutar compuertas de resumen de ventas (E3)
+        run: >-
+          python calidad/verificar.py src.reportes.resumen_ventas
+          --pruebas tests/test_lab12_resumen_ventas.py
+          --json calidad/resultados-e3.json
+          --informe docs/lab12/calidad-e3.md
+      - name: Guardar resultados de compuertas
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: calidad-lab12-e1
+          name: calidad-lab12
           path: |
             calidad/resultados-e1.json
             docs/lab12/linea-base-e1.md
+            calidad/resultados-e3.json
+            docs/lab12/calidad-e3.md
           if-no-files-found: warn
