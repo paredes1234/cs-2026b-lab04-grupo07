@@ -1,0 +1,45 @@
+{
+  "modulo": "src.mercados",
+  "pruebas": [
+    "tests/test_fitness.py"
+  ],
+  "compuertas": {
+    "Dependencias aprobadas": {
+      "ok": true,
+      "detalle": "6 importaciones reconocidas",
+      "valor": 6
+    },
+    "Pruebas": {
+      "ok": true,
+      "detalle": "9 passed in 0.12s",
+      "valor": null
+    },
+    "Cobertura": {
+      "ok": true,
+      "detalle": "94.6 % (mínimo 85 %)",
+      "valor": 94.64
+    },
+    "Ruff (estilo y errores)": {
+      "ok": true,
+      "detalle": "0 hallazgo(s)",
+      "valor": 0
+    },
+    "Bandit (seguridad)": {
+      "ok": true,
+      "detalle": "sin hallazgos",
+      "valor": 0
+    },
+    "Radon (complejidad)": {
+      "ok": true,
+      "detalle": "máximo A (CC=3)",
+      "valor": 3
+    },
+    "Secretos en el código": {
+      "ok": true,
+      "detalle": "0 archivo(s) con posibles secretos (heurístico)",
+      "valor": 0
+    }
+  },
+  "aprobadas": 7,
+  "total": 7
+}

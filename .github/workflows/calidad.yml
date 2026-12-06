@@ -1,0 +1,36 @@
+name: calidad-asistida-lab12
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  compuertas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar comprobadores
+        run: python -m pip install pytest pytest-cov ruff bandit radon
+      - name: Ejecutar compuertas del módulo de mercados (E1)
+        run: python calidad/verificar.py src.mercados --pruebas tests/test_fitness.py
+      - name: Ejecutar compuertas de resumen de ventas (E3)
+        run: >-
+          python calidad/verificar.py src.reportes.resumen_ventas
+          --pruebas tests/test_lab12_resumen_ventas.py
+          --json calidad/resultados-e3.json
+          --informe docs/lab12/calidad-e3.md
+      - name: Guardar resultados de compuertas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calidad-lab12
+          path: |
+            calidad/resultados-e1.json
+            docs/lab12/linea-base-e1.md
+            calidad/resultados-e3.json
+            docs/lab12/calidad-e3.md
+          if-no-files-found: warn
