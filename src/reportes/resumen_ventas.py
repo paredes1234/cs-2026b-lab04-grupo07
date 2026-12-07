@@ -13,11 +13,18 @@ from src.pedidos.dominio import EstadoPedido, EstadoPedidoPuesto, Pedido
 
 CABECERA = ("producto_id", "producto", "cantidad", "total_soles")
 PREFIJOS_FORMULA = ("=", "+", "-", "@")
+CONTROL_INICIAL = ("\t", "\n")
 
 
 def _nombre_seguro(nombre: str) -> str:
-    """Evita que Excel interprete nombres potencialmente maliciosos como fórmulas."""
-    if nombre.lstrip(" \t").startswith(PREFIJOS_FORMULA):
+    """Evita que Excel interprete nombres potencialmente maliciosos como fórmulas.
+
+    CR se normaliza a LF porque csv.writer con lineterminator "\\n" no cita CR en
+    Python 3.10; LF siempre se cita. Tabulación o salto inicial también reciben
+    apóstrofo (OWASP, CSV Injection).
+    """
+    nombre = nombre.replace("\r\n", "\n").replace("\r", "\n")
+    if nombre.startswith(CONTROL_INICIAL) or nombre.lstrip(" \t\n").startswith(PREFIJOS_FORMULA):
         return "'" + nombre
     return nombre
 

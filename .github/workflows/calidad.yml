@@ -20,7 +20,7 @@ jobs:
       - name: Ejecutar compuertas de resumen de ventas (E3)
         run: >-
           python calidad/verificar.py src.reportes.resumen_ventas
-          --pruebas tests/test_lab12_resumen_ventas.py
+          --pruebas tests/test_lab12_resumen_ventas.py tests/test_lab12_revision_e4.py
           --json calidad/resultados-e3.json
           --informe docs/lab12/calidad-e3.md
       - name: Guardar resultados de compuertas
