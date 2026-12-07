@@ -27,7 +27,8 @@ RANGOS = "ABCDEF"
 
 def ejecutar(orden: list[str]) -> tuple[int, str, str]:
     try:
-        resultado = subprocess.run(orden, cwd=RAIZ, text=True, capture_output=True, check=False)
+        resultado = subprocess.run(orden, cwd=RAIZ, text=True, encoding="utf-8", errors="replace",
+                                   capture_output=True, check=False)
         return resultado.returncode, resultado.stdout, resultado.stderr
     except OSError as exc:
         return 127, "", f"No se pudo iniciar {' '.join(orden)}: {exc}"
@@ -188,6 +189,23 @@ def secretos(archivos: list[pathlib.Path]) -> dict:
                     len(archivos_con_alerta))
 
 
+def arquitectura() -> dict:
+    """Compuerta 8 (E5, Lab 12): contratos de .importlinter, incluido FF-04 para src.reportes."""
+    cmd = herramienta("lint-imports")
+    if cmd is None:
+        return aprobado(False, "import-linter no instalado")
+    codigo, out, err = ejecutar([cmd, "--no-cache"])
+    texto = out + "\n" + err
+    resumen = re.search(r"Contracts: (\d+) kept, (\d+) broken", texto)
+    if resumen is None:
+        return aprobado(False, (texto.strip() or "lint-imports terminó sin resumen")[-250:])
+    rotos = re.findall(r"(FF-\d+)[^\n]*BROKEN", texto)
+    detalle = f"{resumen.group(1)} contrato(s) cumplido(s), {resumen.group(2)} roto(s)"
+    if rotos:
+        detalle += ": " + ", ".join(rotos)
+    return aprobado(codigo == 0 and resumen.group(2) == "0", detalle, int(resumen.group(2)))
+
+
 def guardar(ruta: str | None, texto: str) -> None:
     if ruta:
         destino = RAIZ / ruta
@@ -218,14 +236,15 @@ def main() -> int:
         "Bandit (seguridad)": bandit(ruta),
         "Radon (complejidad)": radon(ruta),
         "Secretos en el código": secretos(archivos),
+        "Arquitectura (import-linter)": arquitectura(),
     }
     print(f"\nCompuertas de calidad — {args.modulo}")
     for nombre, estado in compuertas.items():
         print(f"  [{'PASA' if estado['ok'] else 'FALLA'}] {nombre:<27} {estado['detalle']}")
     aprobadas = sum(v["ok"] for v in compuertas.values())
-    print(f"Resultado: {aprobadas}/7 compuertas aprobadas")
+    print(f"Resultado: {aprobadas}/{len(compuertas)} compuertas aprobadas")
     resultado = {"modulo": args.modulo, "pruebas": args.pruebas,
-                 "compuertas": compuertas, "aprobadas": aprobadas, "total": 7}
+                 "compuertas": compuertas, "aprobadas": aprobadas, "total": len(compuertas)}
     guardar(args.json, json.dumps(resultado, ensure_ascii=False, indent=2) + "\n")
     es_linea_base = args.modulo == "src.mercados"
     titulo = "# E1 — Línea base de calidad (Lab 12)" if es_linea_base else "# E3 — Calidad de la HU-12 (Lab 12)"
@@ -239,7 +258,7 @@ def main() -> int:
         "Línea base de calidad del módulo de mercados anterior a la HU-12." if es_linea_base
         else "Evaluación de calidad del nuevo módulo de reportes de HU-12."
     )
-    encabezado += ["", f"**Resultado: {aprobadas}/7 compuertas aprobadas.**", "", observacion]
+    encabezado += ["", f"**Resultado: {aprobadas}/{len(compuertas)} compuertas aprobadas.**", "", observacion]
     guardar(args.informe, "\n".join(encabezado) + "\n")
     return 0 if aprobadas == len(compuertas) else 1
 

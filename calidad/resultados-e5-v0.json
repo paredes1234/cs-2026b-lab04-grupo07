@@ -1,0 +1,51 @@
+{
+  "modulo": "src.reportes.resumen_ventas",
+  "pruebas": [
+    "tests/test_lab12_resumen_ventas.py",
+    "tests/test_lab12_revision_e4.py"
+  ],
+  "compuertas": {
+    "Dependencias aprobadas": {
+      "ok": true,
+      "detalle": "7 importaciones reconocidas",
+      "valor": 7
+    },
+    "Pruebas": {
+      "ok": false,
+      "detalle": "1 error in 0.43s",
+      "valor": null
+    },
+    "Cobertura": {
+      "ok": false,
+      "detalle": "No se generó la cobertura (instalar pytest-cov)",
+      "valor": null
+    },
+    "Ruff (estilo y errores)": {
+      "ok": true,
+      "detalle": "0 hallazgo(s)",
+      "valor": 0
+    },
+    "Bandit (seguridad)": {
+      "ok": true,
+      "detalle": "sin hallazgos",
+      "valor": 0
+    },
+    "Radon (complejidad)": {
+      "ok": true,
+      "detalle": "máximo B (CC=7)",
+      "valor": 7
+    },
+    "Secretos en el código": {
+      "ok": true,
+      "detalle": "0 archivo(s) con posibles secretos (heurístico)",
+      "valor": 0
+    },
+    "Arquitectura (import-linter)": {
+      "ok": false,
+      "detalle": "3 contrato(s) cumplido(s), 1 roto(s): FF-04",
+      "valor": 1
+    }
+  },
+  "aprobadas": 5,
+  "total": 8
+}
