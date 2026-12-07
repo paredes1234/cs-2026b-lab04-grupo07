@@ -1,6 +1,7 @@
-# Fitness functions estructurales (E5, Lab 08). Ejecutar: lint-imports
+# Fitness functions estructurales (E5, Lab 08; FF-04 en E5, Lab 12). Ejecutar: lint-imports
 [importlinter]
 root_package = src
+include_external_packages = True
 
 [importlinter:contract:capas]
 name = FF-01 Capas del flujo de pago sin ciclos (ADR-001)
@@ -38,3 +39,25 @@ forbidden_modules =
     src.despues
     src.antes
     src.pedidos
+
+[importlinter:contract:reportes]
+name = FF-04 Reportes de solo lectura (ADR-001, HU-12)
+type = forbidden
+source_modules =
+    src.reportes
+forbidden_modules =
+    src.despues
+    src.antes
+    src.mercados
+    pathlib
+    shutil
+    tempfile
+    sqlite3
+    subprocess
+    socket
+    urllib
+    http
+    requests
+    httpx
+    mcp
+    anthropic
