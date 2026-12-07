@@ -1,7 +1,3 @@
-tarea,integrante,modo,herramienta,minutos,iteraciones_con_ia,compuertas_aprobadas_primer_intento,defectos_en_revision,comprende_todo_el_codigo
-T-A,Cristhian Bravo,con_ia,Claude Code (modo agente),0.4,1,8/8,0,si
-T-B,Cristhian Bravo,sin_ia,-,23.5,0,6/8,0,si
-T-A,Fabricio Jimenez,sin_ia,-,<PENDIENTE>,0,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>
-T-B,Fabricio Jimenez,con_ia,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>
-T-A,Rodrigo Flores,con_ia,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>
-T-B,Rodrigo Flores,sin_ia,-,<PENDIENTE>,0,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>
+tarea,modo,herramienta,minutos,iteraciones_con_ia,compuertas_aprobadas_primer_intento,intentos_hasta_8_de_8,defectos_en_revision,comprende_todo_el_codigo
+T-A,con_ia,Claude Code (modo agente),0.4,1,8/8,1,0,si
+T-B,sin_ia,-,23.5,0,6/8,4,0,si

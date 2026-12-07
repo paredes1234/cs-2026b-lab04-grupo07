@@ -11,36 +11,24 @@ Elegimos dos tareas del módulo `src/reportes` de tamaño parecido, una función
 
 Las pruebas se escribieron antes (commit `f6bf2d9`) y son las mismas con IA y sin IA, así las compuertas miden lo mismo en los dos modos. T-B usa `importorskip`, el CI la salta mientras su módulo no exista.
 
-## Diseño cruzado
+## Diseño
 
-Cada integrante hace una tarea con IA y la otra sin IA. Los minutos van desde que empieza a escribir código hasta que `verificar.py` da 8/8.
-
-| Integrante | Con IA | Sin IA |
-|---|---|---|
-| Cristhian | T-A | T-B |
-| Fabricio | T-B | T-A |
-| Rodrigo | T-A | T-B |
-
-La tarea sin IA se hace en una rama propia, con el editor sin autocompletado de IA, y se mide con:
+Una tarea se hizo con IA y la otra sin IA, con las mismas pruebas y las mismas 8 compuertas. Los minutos van desde la primera línea de código hasta que `verificar.py` da 8/8. La tarea sin IA se hizo en una rama propia, con el editor sin autocompletado de IA, y se midió con:
 
 ```
 python calidad/verificar.py src.reportes.ventas_modalidad --pruebas tests/test_lab12_experimento_tb.py
 ```
 
-Solo una versión de cada tarea se fusiona en `main`, la de la tarea con IA de Cristhian ya está (`37f3dde`).
+Solo una versión de cada tarea se fusiona en `main`. T-A con IA ya está (`37f3dde`) y T-B sin IA queda en su rama.
 
 ## Resultados
 
 Datos en `docs/lab12/experimento.csv`.
 
-| Tarea | Integrante | Modo | Minutos | Iteraciones | Compuertas 1.er intento | Defectos en revisión | Comprende todo |
+| Tarea | Modo | Minutos | Iteraciones con IA | Compuertas 1.er intento | Intentos hasta 8/8 | Defectos en revisión | Comprende todo |
 |---|---|---|---|---|---|---|---|
-| T-A | Cristhian | con IA (Claude Code) | 0,4 | 1 | 8/8 | 0 | Sí |
-| T-B | Cristhian | sin IA | 23,5 | 0 | 6/8 | 0 | Sí |
-| T-A | Fabricio | sin IA | <PENDIENTE> | 0 | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> |
-| T-B | Fabricio | con IA | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> |
-| T-A | Rodrigo | con IA | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> |
-| T-B | Rodrigo | sin IA | <PENDIENTE> | 0 | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> |
+| T-A | con IA (Claude Code) | 0,4 | 1 | 8/8 | 1 | 0 | Sí |
+| T-B | sin IA | 23,5 | 0 | 6/8 | 4 | 0 | Sí |
 
 En T-A con IA el agente tardó 23 segundos de reloj (19:19:35 a 19:19:58) y pasó las 8 compuertas al primer intento, con CC máxima 5 (A). Ese tiempo no incluye leer y entender el código ni escribir las pruebas, que se hicieron antes. Reutilizó `_agrupar_ventas` en lugar de volver a escribir la regla de venta. En la revisión humana leí las 22 líneas y no encontré defectos. La línea 17 rechaza un `n` inválido, la 19 reutiliza `_agrupar_ventas` y la 21 ordena por cantidad descendente con empate por nombre.
 
@@ -48,8 +36,10 @@ En T-B sin IA tardé 23,5 minutos (21:45 a 22:09) desde la primera línea hasta 
 
 ## Análisis
 
-<PENDIENTE: completar con los minutos de las tareas sin IA>
+Con IA, T-A tomó 0,4 minutos y pasó las 8 compuertas al primer intento. Sin IA, T-B tomó 23,5 minutos y necesitó 4 corridas, con 6/8 en la primera. A simple vista la IA fue unas 60 veces más rápida, pero esa cifra engaña. Los 23 segundos del agente no incluyen escribir las pruebas ni la spec, que ya estaban hechas, ni el tiempo de leer y revisar su código. En T-B sin IA, en cambio, los minutos incluyen pensar el diseño y corregir lo que las compuertas marcaban.
 
-Borrador para revisar cuando estén los datos: en nuestra muestra la IA fue más rápida escribiendo el código, pero la mayor parte del costo quedó en especificar y revisar, algo que el reloj del agente no mide. METR (Becker et al., 2025) encontró que desarrolladores con experiencia tardaron 19 % más con IA aunque creían ir 20 % más rápido, por eso medimos minutos y no la percepción. DORA 2025 dice que la IA amplifica lo que el equipo ya tiene, y aquí la tarea salió bien al primer intento porque ya existían las pruebas, la spec de la HU-12 y una función que reutilizar. Sin eso, el borrador de E5 pasó solo 5 de 8 compuertas.
+METR (Becker et al., 2025) encontró que desarrolladores con experiencia tardaron 19 % más con IA en tareas reales de sus propios repositorios, aunque creían ir 20 % más rápido. Nuestro resultado va en sentido contrario, y la diferencia se explica por el tipo de tarea. Las nuestras son chicas, cerradas y con pruebas de aceptación fijas, justo donde la IA rinde mejor. Las de METR eran grandes y en código que los autores conocían a fondo. Por eso medimos minutos con reloj y no la percepción.
 
-Limitaciones. La muestra es de tres personas y seis tareas, T-A y T-B no son iguales (T-B no puede reutilizar `_agrupar_ventas` tal cual porque necesita la modalidad del pedido), quien hace la segunda tarea ya conoce el dominio por la primera, y las tareas son mucho más chicas y conocidas que las de METR. Los resultados sirven para discutir en el equipo, no para generalizar.
+DORA 2025 dice que la IA amplifica lo que el equipo ya tiene. Aquí T-A salió bien al primer intento porque ya existían las pruebas, la spec de la HU-12 y una función que reutilizar. Sin ese contexto, el borrador de E5 con un prompt vago pasó solo 5 de 8 compuertas. La conclusión práctica es que la IA ahorra tiempo de escritura cuando el trabajo previo de especificar y probar ya está hecho, y que ese trabajo sigue siendo humano.
+
+Limitaciones. La muestra es de dos tareas, una por modo, sin repeticiones. T-A y T-B no son iguales, T-B no puede reutilizar `_agrupar_ventas` porque necesita la modalidad del pedido. Quien hizo la segunda tarea ya conocía el dominio por la primera. Y las tareas son mucho más chicas que las de METR. Los resultados sirven para discutir en el equipo, no para generalizar.
