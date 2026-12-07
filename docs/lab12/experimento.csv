@@ -1,5 +1,5 @@
 tarea,integrante,modo,herramienta,minutos,iteraciones_con_ia,compuertas_aprobadas_primer_intento,defectos_en_revision,comprende_todo_el_codigo
-T-A,Cristhian Bravo,con_ia,Claude Code (modo agente),0.4,1,8/8,<PENDIENTE: revision>,<PENDIENTE: confirmar Cristhian>
+T-A,Cristhian Bravo,con_ia,Claude Code (modo agente),0.4,1,8/8,0,si
 T-B,Cristhian Bravo,sin_ia,-,<PENDIENTE>,0,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>
 T-A,Fabricio Jimenez,sin_ia,-,<PENDIENTE>,0,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>
 T-B,Fabricio Jimenez,con_ia,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>,<PENDIENTE>
