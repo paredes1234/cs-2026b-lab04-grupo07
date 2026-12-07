@@ -27,7 +27,8 @@ RANGOS = "ABCDEF"
 
 def ejecutar(orden: list[str]) -> tuple[int, str, str]:
     try:
-        resultado = subprocess.run(orden, cwd=RAIZ, text=True, capture_output=True, check=False)
+        resultado = subprocess.run(orden, cwd=RAIZ, text=True, encoding="utf-8", errors="replace",
+                                   capture_output=True, check=False)
         return resultado.returncode, resultado.stdout, resultado.stderr
     except OSError as exc:
         return 127, "", f"No se pudo iniciar {' '.join(orden)}: {exc}"
