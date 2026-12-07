@@ -14,7 +14,15 @@ from uuid import UUID
 
 import pytest
 
-from src.pedidos.dominio import EstadoPedido, LineaPedido, Pedido, PedidoPuesto, Producto, Puesto
+from src.pedidos.dominio import (
+    EstadoPedido,
+    EstadoPedidoPuesto,
+    LineaPedido,
+    Pedido,
+    PedidoPuesto,
+    Producto,
+    Puesto,
+)
 from src.reportes.resumen_ventas import exportar_resumen_ventas_puesto
 
 PUESTO = Puesto(id=UUID(int=10), nombre="Puesto 10")
@@ -52,3 +60,19 @@ def test_retorno_de_carro_en_medio_no_parte_la_fila():
 @pytest.mark.parametrize("nombre", ["Tomate - criollo", "Papa @ granel", "Queso 1+1"])
 def test_simbolos_en_medio_del_nombre_no_se_modifican(nombre):
     assert _exportar_un_producto(nombre)[1][1] == nombre
+
+
+@pytest.mark.parametrize("estado", [
+    EstadoPedidoPuesto.RECIBIDO,
+    EstadoPedidoPuesto.LISTO,
+    EstadoPedidoPuesto.RECOGIDO,
+    EstadoPedidoPuesto.ENTREGADO,
+])
+def test_subpedido_no_rechazado_cuenta_como_venta(estado):
+    # IA-7: las pruebas de T1 solo usaban RECIBIDO, un filtro "solo RECIBIDO" pasaba igual
+    producto = Producto(id=UUID(int=102), nombre="Papa", precio=Decimal("0"), stock=10)
+    linea = LineaPedido(producto=producto, cantidad=3, precio_unitario=Decimal("2.00"))
+    subpedido = PedidoPuesto(puesto=PUESTO, lineas=[linea], estado=estado)
+    pedido = Pedido(estado=EstadoPedido.PAGADO, pedidos_puesto=[subpedido])
+    texto = exportar_resumen_ventas_puesto([pedido], PUESTO.id)
+    assert texto.endswith("TOTAL;;3;6.00\n")
