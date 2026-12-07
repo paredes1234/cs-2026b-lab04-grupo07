@@ -437,3 +437,33 @@ sequenceDiagram
 
 Las pruebas de contrato y el análisis del catálogo están documentados en `agentes/mcp/pruebas/`. Los criterios de seguridad y sus hallazgos se encuentran en [`agentes/mcp/seguridad.md`](agentes/mcp/seguridad.md). Las decisiones de exposición, transporte y alternativas se documentan en [ADR-011](docs/architecture/adr/011-exposicion-mcp.md).
 <!-- LAB11_E8_FIN -->
+<!-- LAB12_E8_INICIO -->
+## Desarrollo asistido por IA (Lab 12)
+
+Historia: **HU-12, exportar el resumen de ventas de un puesto** (CSV). Asistentes usados: Claude Code (modo agente) y ChatGPT. [CONFIRMAR herramienta de cada integrante]
+
+### Flujo seguido
+1. **E1**: [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) y las compuertas de [`calidad/verificar.py`](calidad/verificar.py) con el CI [`calidad.yml`](.github/workflows/calidad.yml).
+2. **E2**: [`spec.md`](specs/hu-12/spec.md) (6 escenarios Gherkin, uno de seguridad), [`plan.md`](specs/hu-12/plan.md) y [`tasks.md`](specs/hu-12/tasks.md).
+3. **E3**: pruebas en rojo (24 errores esperados), luego verde por tarea, un commit por tarea. Registro en [`sesion-ia.md`](docs/lab12/sesion-ia.md).
+4. **E4**: revisión del PR por la IA y por una persona ([`revision-pr.md`](docs/lab12/revision-pr.md)); se corrigió la inyección de fórmulas con CR/LF.
+5. **E5**: borrador de un prompt vago frente a la versión final ([`compuertas-e5.md`](docs/lab12/compuertas-e5.md)) y una compuerta nueva, FF-04.
+6. **E6-E7**: [`experimento.md`](docs/lab12/experimento.md) y [`bitacora-ia.md`](docs/lab12/bitacora-ia.md).
+7. **E8**: política del equipo en [ADR-012](docs/architecture/adr/012-uso-de-ia-en-el-desarrollo.md).
+
+### Compuertas por versión
+![Compuertas de calidad por versión](docs/lab12/img/compuertas-e5.png)
+
+| Versión | Compuertas aprobadas |
+|---|---|
+| Borrador v0 (prompt vago) | 5/8 |
+| Borrador v1 (adaptador a la firma) | 6/8 |
+| Final (spec + TDD) | 8/8 |
+
+Ninguna compuerta vio que el borrador escribía el nombre del cliente; solo la revisión humana.
+
+### Resultado del experimento (E6)
+Tardo 23 segundos
+
+Regla del equipo: la IA propone; la especificación dice qué; las pruebas y compuertas verifican; el humano entiende y aprueba.
+<!-- LAB12_E8_FIN -->
