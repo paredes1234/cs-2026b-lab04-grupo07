@@ -38,7 +38,7 @@ IA-7 salió en una segunda pasada de la IA, cuando se le pidió probar mutacione
 | El equipo puede explicar el cambio y documenta la IA | `sesion-ia.md` nombra a ChatGPT como asistente | Cumple con observación, `tasks.md` sin marcar y decisiones condicionadas en `sesion-ia.md` (IA-4) |
 | Revisión humana antes de fusionar | El PR se fusionó sin revisión registrada | No cumple |
 
-Hallazgos propios del revisor humano: el PR #23 se fusionó sin ninguna revisión registrada, cosa que la lista de `calidad/revision_pr.md` pide y que la IA no reportó como hallazgo. Revisé la evidencia de cada punto en el historial de git (commits E3-T1 a E3-T5, pruebas a las 17:25 y código a las 17:32). <PENDIENTE: Cristhian reproduce IA-7 con la mutación del filtro>
+Hallazgos propios del revisor humano: el PR #23 se fusionó sin ninguna revisión registrada, cosa que la lista de `calidad/revision_pr.md` pide y que la IA no reportó como hallazgo. Revisé la evidencia de cada punto en el historial de git (commits E3-T1 a E3-T5, pruebas a las 17:25 y código a las 17:32). También reproduje IA-7: con el filtro cambiado a "solo `RECIBIDO`" la prueba nueva falla en `LISTO`, `RECOGIDO` y `ENTREGADO` (3 fallan, 35 pasan) y vuelve a pasar al restaurar el código.
 
 ## 3. Comparación
 
