@@ -1,0 +1,50 @@
+{
+  "modulo": "src.reportes.top_productos",
+  "pruebas": [
+    "tests/test_lab12_experimento_ta.py"
+  ],
+  "compuertas": {
+    "Dependencias aprobadas": {
+      "ok": true,
+      "detalle": "4 importaciones reconocidas",
+      "valor": 4
+    },
+    "Pruebas": {
+      "ok": true,
+      "detalle": "11 passed in 0.31s",
+      "valor": null
+    },
+    "Cobertura": {
+      "ok": true,
+      "detalle": "100.0 % (mínimo 85 %)",
+      "valor": 100.0
+    },
+    "Ruff (estilo y errores)": {
+      "ok": true,
+      "detalle": "0 hallazgo(s)",
+      "valor": 0
+    },
+    "Bandit (seguridad)": {
+      "ok": true,
+      "detalle": "sin hallazgos",
+      "valor": 0
+    },
+    "Radon (complejidad)": {
+      "ok": true,
+      "detalle": "máximo A (CC=5)",
+      "valor": 5
+    },
+    "Secretos en el código": {
+      "ok": true,
+      "detalle": "0 archivo(s) con posibles secretos (heurístico)",
+      "valor": 0
+    },
+    "Arquitectura (import-linter)": {
+      "ok": true,
+      "detalle": "4 contrato(s) cumplido(s), 0 roto(s)",
+      "valor": 0
+    }
+  },
+  "aprobadas": 8,
+  "total": 8
+}
