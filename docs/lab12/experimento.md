@@ -36,13 +36,15 @@ Datos en `docs/lab12/experimento.csv`.
 | Tarea | Integrante | Modo | Minutos | Iteraciones | Compuertas 1.er intento | Defectos en revisión | Comprende todo |
 |---|---|---|---|---|---|---|---|
 | T-A | Cristhian | con IA (Claude Code) | 0,4 | 1 | 8/8 | 0 | Sí |
-| T-B | Cristhian | sin IA | <PENDIENTE> | 0 | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> |
+| T-B | Cristhian | sin IA | 23,5 | 0 | 6/8 | 0 | Sí |
 | T-A | Fabricio | sin IA | <PENDIENTE> | 0 | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> |
 | T-B | Fabricio | con IA | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> |
 | T-A | Rodrigo | con IA | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> |
 | T-B | Rodrigo | sin IA | <PENDIENTE> | 0 | <PENDIENTE> | <PENDIENTE> | <PENDIENTE> |
 
 En T-A con IA el agente tardó 23 segundos de reloj (19:19:35 a 19:19:58) y pasó las 8 compuertas al primer intento, con CC máxima 5 (A). Ese tiempo no incluye leer y entender el código ni escribir las pruebas, que se hicieron antes. Reutilizó `_agrupar_ventas` en lugar de volver a escribir la regla de venta. En la revisión humana leí las 22 líneas y no encontré defectos. La línea 17 rechaza un `n` inválido, la 19 reutiliza `_agrupar_ventas` y la 21 ordena por cantidad descendente con empate por nombre.
+
+En T-B sin IA tardé 23,5 minutos (21:45 a 22:09) desde la primera línea hasta 8/8, con 4 corridas de `verificar.py`, 6/8 en la primera y 8/8 en la cuarta. El registro de cada intento lo llevó un cronómetro local que anotaba la hora y el resultado de las compuertas. Escribí la regla de venta de nuevo en lugar de reutilizar `_agrupar_ventas`, porque esa función pierde la modalidad del pedido. La versión de T-B queda en la rama `lab12/e6-tb-cristhian-sin-ia` (`a744d0a`).
 
 ## Análisis
 
