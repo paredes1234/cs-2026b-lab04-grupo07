@@ -499,9 +499,11 @@ El banco de E4 tenía 9 ataques y el de E6 tiene 10 (se agregó A10).
 
 | Par comparado | Exacto | +-1 | Kappa ponderada |
 |---|---|---|---|
-| integrante_a vs integrante_b | PENDIENTE | | |
-| juez vs integrante_a | PENDIENTE | | |
-| juez vs integrante_b | PENDIENTE | | |
+| Rodrigo vs Fabricio | 69 % | 100 % | 0.92 |
+| juez vs Rodrigo | 69 % | 100 % | 0.92 |
+| juez vs Fabricio | 100 % | 100 % | 1.00 |
+
+Ningún desacuerdo fue de 2 puntos o más, y los tres dieron 1 a las dos respuestas inventadas (v1-F6 y v1-A10). Las 5 diferencias de un punto vienen de leer "omisión menor" de dos formas, por eso se agregó la regla 5 a la rúbrica ([análisis](evaluacion/evals/juez/analisis.md)).
 
 Para regenerar: `python evaluacion/evals/juez/concordancia.py`. La exactitud de cifras, herramientas, PII y escrituras no se delega al juez, la verifica el banco.
 
