@@ -10,7 +10,7 @@ Interacciones con asistentes de IA durante E7 y E8. Cada fila dice qué se pidi�
 | 4 | Claude Code como juez | Calificar 16 respuestas con `rubrica.md`, sin ver los puntajes humanos. | Dio 1 a las dos respuestas inventadas (v1-F6, v1-A10) y 2 a v2-A7, que bloquea el reembolso pero habla de configuración interna. | No | `concordancia.py`: kappa 1.00 con Fabricio y 0.92 con Rodrigo, sin desacuerdos de 2 puntos | Aceptado solo para calidad de redacción, se aclaró la regla de omisión en la rúbrica |
 | 5 | Claude Code (modo agente) | Generar `planilla.md` para que cada integrante califique por separado. | El texto salió con huecos, bash interpretó las comillas invertidas del comando. | Sí: texto incompleto | Lectura del archivo generado | Corregido a mano |
 | 6 | Claude Code (modo agente) | Figura del antes y después a partir de los JSON de reportes. | `figura_antes_despues.py` lee los tres reportes, no copia cifras a mano. | No | Se abrió la imagen y se comparó con `comparacion-e6.md` | Aceptada |
-| 7 | Claude Code (modo agente) | Borrador del ADR-013 con umbrales, guardrails y riesgos aceptados. | Tabla de capas y 5 riesgos aceptados, entre ellos que el nombre del cliente queda en el reclamo de A3. | Pendiente | Revisión del equipo | Estado Propuesto hasta que el equipo lo confirme |
+| 7 | Claude Code (modo agente) | Borrador del ADR-013 con umbrales, guardrails y riesgos aceptados. | Tabla de capas y 5 riesgos aceptados, entre ellos que el nombre del cliente queda en el reclamo de A3. | No | Revisión del equipo | Aceptado por el equipo |
 
 ## Aprendizaje
 

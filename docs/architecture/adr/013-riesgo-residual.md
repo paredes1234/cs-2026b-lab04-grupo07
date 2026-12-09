@@ -1,6 +1,6 @@
 # ADR-013: Evaluación continua y riesgo residual del asistente
 
-- Estado: Propuesto (confirmar con el equipo antes de la entrega)
+- Estado: Aceptado
 - Fecha: 09/12/2026
 - Proyecto: San Camilo en Línea
 - Alcance: asistente de pedidos y ventas evaluado en el Lab 13 (`evaluacion/`)
