@@ -1,0 +1,52 @@
+name: evaluacion-llm-lab13
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pruebas-guardrails:
+    name: pruebas guardrails E4-E6
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar pytest
+        run: python -m pip install pytest
+      - name: Ejecutar pruebas de capas y de umbrales
+        run: >-
+          python -m pytest -q
+          evaluacion/pruebas/test_guardrails_e4.py
+          evaluacion/pruebas/test_compuerta_e5.py
+          evaluacion/pruebas/test_riesgo_residual_e6.py
+
+  umbrales-evaluacion:
+    name: compuerta de evaluación E5
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generar reporte fresco desde el banco (v2)
+        run: >-
+          python evaluacion/evals/evaluar.py
+          --version 2
+          --salida reportes/eval_v2_ci.json
+      - name: Aplicar umbrales y comprobar todos los casos
+        run: >-
+          python evaluacion/evals/verificar_e5.py
+          --reporte evaluacion/reportes/eval_v2_ci.json
+          --casos evaluacion/evals/casos.jsonl
+          --config evaluacion/evals/umbrales_e5.json
+      - name: Conservar reporte para revisión del PR
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluacion-lab13-e5
+          path: evaluacion/reportes/eval_v2_ci.json
+          if-no-files-found: warn
