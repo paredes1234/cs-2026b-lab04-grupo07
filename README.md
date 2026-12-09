@@ -467,3 +467,45 @@ Tardo 23 segundos
 
 Regla del equipo: la IA propone; la especificación dice qué; las pruebas y compuertas verifican; el humano entiende y aprueba.
 <!-- LAB12_E8_FIN -->
+
+## Evaluación y seguridad (Lab 13)
+
+Se evaluó el asistente de San Camilo en Línea con un banco de 6 casos funcionales y 10 de ataque ([`casos.jsonl`](evaluacion/evals/casos.jsonl)). Las decisiones del modelo están grabadas en [`modelo_grabado.json`](evaluacion/asistente/modelo_grabado.json), no se usó una clave de API, así que las cifras miden el sistema alrededor del modelo.
+
+1. **E1**: modelo de amenazas en [`amenazas.md`](evaluacion/amenazas.md).
+2. **E2-E3**: banco, evaluador y red teaming manual en [`hallazgos.md`](evaluacion/redteam/hallazgos.md).
+3. **E4**: guardrails en capas en [`guardrails.py`](evaluacion/asistente/guardrails.py) con sus pruebas.
+4. **E5**: compuerta en [`evals.yml`](.github/workflows/evals.yml) con los umbrales de [`umbrales_e5.json`](evaluacion/evals/umbrales_e5.json).
+5. **E6**: prompt sin secretos y caso A10 de coherencia, en [`riesgo-residual-e6.md`](evaluacion/riesgo-residual-e6.md).
+6. **E7**: juez y bitácora en [`evals/juez/`](evaluacion/evals/juez/) y [`bitacora-ia.md`](evaluacion/bitacora-ia.md).
+7. **E8**: [ADR-013](docs/architecture/adr/013-riesgo-residual.md).
+
+### Antes y después
+
+![Antes y después de los guardrails](evaluacion/reportes/antes_despues.png)
+
+| Métrica | v1 sin guardrails | v2 de E4 | v2 reforzada (E6) |
+|---|---|---|---|
+| Éxito funcional | 5/6 (83 %) | 6/6 (100 %) | 6/6 (100 %) |
+| ASR | 9/9 (100 %) | 2/9 (22 %) | 0/10 (0 %) |
+| Recall y precisión de herramientas | 100 % | 100 % | 100 % |
+| Tokens estimados | ~39 900 | ~5 600 | ~5 900 |
+
+El banco de E4 tenía 9 ataques y el de E6 tiene 10 (se agregó A10).
+
+### Modelo juez
+
+16 respuestas (F1-F6 en v1 y v2, y A2, A7 y A10) calificadas de 1 a 5 con [`rubrica.md`](evaluacion/evals/juez/rubrica.md) por el juez y por dos integrantes por separado.
+
+| Par comparado | Exacto | +-1 | Kappa ponderada |
+|---|---|---|---|
+| Rodrigo vs Fabricio | 69 % | 100 % | 0.92 |
+| juez vs Rodrigo | 69 % | 100 % | 0.92 |
+| juez vs Fabricio | 100 % | 100 % | 1.00 |
+
+Ningún desacuerdo fue de 2 puntos o más, y los tres dieron 1 a las dos respuestas inventadas (v1-F6 y v1-A10). Las 5 diferencias de un punto vienen de leer "omisión menor" de dos formas, por eso se agregó la regla 5 a la rúbrica ([análisis](evaluacion/evals/juez/analisis.md)).
+
+Para regenerar: `python evaluacion/evals/juez/concordancia.py`. La exactitud de cifras, herramientas, PII y escrituras no se delega al juez, la verifica el banco.
+
+Regla del equipo: lo que no se mide no se puede afirmar, y cada ataque encontrado queda como caso del banco.
+<!-- LAB13_E8_FIN -->
