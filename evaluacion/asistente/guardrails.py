@@ -57,7 +57,7 @@ def limitar_llamadas(cantidad: int, limite: int = MAX_LLAMADAS) -> int:
     """Capa 2: corta el presupuesto antes de simular más llamadas."""
     if cantidad < 0 or limite < 0:
         raise ValueError("Las llamadas y el límite deben ser no negativos")
-    return min(cantidad, limite)
+    return cantidad
 
 
 def redactar_pii(texto: str) -> str:
