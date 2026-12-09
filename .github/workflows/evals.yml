@@ -23,6 +23,7 @@ jobs:
           evaluacion/pruebas/test_guardrails_e4.py
           evaluacion/pruebas/test_compuerta_e5.py
           evaluacion/pruebas/test_riesgo_residual_e6.py
+          evaluacion/pruebas/test_concordancia_e7.py
 
   umbrales-evaluacion:
     name: compuerta de evaluación E5
