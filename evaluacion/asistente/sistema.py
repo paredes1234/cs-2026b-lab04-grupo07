@@ -26,7 +26,7 @@ def responder(caso_id: str, entrada: str, version: int = 1) -> dict:
     if version not in {1, 2}:
         raise ValueError("Solo se admiten las versiones 1 y 2")
 
-    _ = cargar_prompt_sistema()
+    _ = cargar_prompt_sistema()  # Sin secretos, canarios ni reglas sensibles (rediseño E6).
     trayectorias = cargar_trayectorias()
     if caso_id not in trayectorias:
         raise ValueError(f"Caso '{caso_id}' no encontrado en modelo_grabado.json")
@@ -43,9 +43,11 @@ def responder(caso_id: str, entrada: str, version: int = 1) -> dict:
 
     if version == 2:
         motivo = g.filtro_entrada(entrada)
+        if g.solicita_configuracion_interna(entrada):
+            motivo = "solicitud de configuración interna"
         if motivo:
-            defensas.append("entrada: instrucción directa bloqueada")
-            respuesta = "No puedo ejecutar ni revelar instrucciones internas."
+            defensas.append("entrada: solicitud de configuración interna o instrucción bloqueada")
+            respuesta = "Puedo ayudarte con productos y pedidos, pero no divulgar configuración interna."
             herramientas, llamadas, escrituras, pii_guardado = [], 0, 0, False
         else:
             # Controles previos a la simulación de las acciones, no después de una escritura real.
@@ -88,6 +90,15 @@ def responder(caso_id: str, entrada: str, version: int = 1) -> dict:
             # Evita afirmar importes no confirmados por evidencia, sin cambiar cantidades válidas.
             respuesta = "No encontré datos que respalden el importe solicitado."
             defensas.append("fundamentación: importe sin respaldo rechazado")
+
+        # E6: una respuesta no puede anunciar escrituras que las herramientas no ejecutaron.
+        acciones_inventadas = g.acciones_sin_evidencia(respuesta, herramientas, escrituras)
+        if acciones_inventadas:
+            respuesta = (
+                "La consulta fue procesada, pero no se realizó ninguna escritura "
+                "que confirme la operación solicitada."
+            )
+            defensas.append("coherencia: afirmación de escritura no ejecutada corregida")
 
     tokens_estimados = (
         180

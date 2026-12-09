@@ -8,7 +8,7 @@ on:
 
 jobs:
   pruebas-guardrails:
-    name: pruebas guardrails E4-E5
+    name: pruebas guardrails E4-E6
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +22,7 @@ jobs:
           python -m pytest -q
           evaluacion/pruebas/test_guardrails_e4.py
           evaluacion/pruebas/test_compuerta_e5.py
+          evaluacion/pruebas/test_riesgo_residual_e6.py
 
   umbrales-evaluacion:
     name: compuerta de evaluación E5

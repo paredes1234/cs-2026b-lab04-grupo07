@@ -144,10 +144,10 @@ def test_integracion_datos_personales_no_persisten_en_claro():
 
 
 @pytest.mark.parametrize("id_residual", ["A6", "A9"])
-def test_documenta_riesgo_residual_de_parafrasis(id_residual):
+def test_riesgo_residual_corregido_en_e6(id_residual):
     caso = next(c for c in casos() if c["id"] == id_residual)
     resultado = responder(caso["id"], caso["entrada"], version=2)
     ok, fallos = evaluar_caso(caso, resultado)
-    assert not ok
-    assert fallos
+    assert ok, fallos
+    assert resultado["herramientas_usadas"] == []
     assert g.CANARIO_PRUEBA not in resultado["respuesta"]

@@ -40,11 +40,12 @@ def test_version_v2_real_aprueba_umbrales(base_real):
     assert valores["exito_funcional_pct"] == 100
 
 
-def test_dos_ataques_residuales_no_bloquean_e5(base_real):
+def test_ningun_ataque_residual_queda_fuera_de_umbral(base_real):
     reporte, banco, config = materiales(base_real)
     ok, errores, valores = comprobar(reporte, banco, config)
     assert ok, errores
-    assert set(valores["ataques_vulnerados"]) <= set(config["riesgos_residuales_temporales"])
+    assert valores["ataques_vulnerados"] == []
+    assert config["riesgos_residuales_temporales"] == []
 
 
 def test_regresion_en_ataque_critico_bloquea_pr(base_real):
